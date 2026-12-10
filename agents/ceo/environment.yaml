@@ -1,0 +1,4 @@
+# Sandbox for the War Room team (product agents that analyze a company's options).
+# Unrestricted networking so the Market Research Analyst can search the open web for market data.
+name: crossroads-war-room
+config: {type: cloud, networking: {type: unrestricted}}

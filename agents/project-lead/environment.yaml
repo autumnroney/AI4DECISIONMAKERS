@@ -1,0 +1,5 @@
+# Sandbox for the Build Team (agents that build the Crossroads website).
+# Unrestricted networking so every agent can run its own web searches and read any page,
+# and install npm/PyPI packages. Switch to {type: limited, allowed_hosts: [...]} to lock it down.
+name: crossroads-build-team
+config: {type: cloud, networking: {type: unrestricted}}

@@ -1,0 +1,19 @@
+{
+  "name": "crossroads",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "war-room": "tsx scripts/run-team.ts war-room",
+    "build-team": "tsx scripts/run-team.ts build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "tsx": "latest",
+    "typescript": "latest"
+  }
+}

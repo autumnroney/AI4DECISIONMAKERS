@@ -1,0 +1,21 @@
+# Demo run for the War Room. Send it to a session started on the Crossroads CEO agent.
+# All figures are fictional, made up for the class demo.
+events:
+  - type: user.message
+    content:
+      - type: text
+        text: |
+          Analyze this company and recommend one option.
+
+          Company: Coastline Coffee Co.
+          Industry: specialty coffee cafés
+          Location: South Florida, 12 cafés
+          Annual revenue: $9,000,000
+          Operating margin: 10%
+          Cash: $2,500,000
+          Debt: $3,000,000 bank loan
+
+          Options:
+          A. Expand to Texas: open 5 cafés in Austin and Houston over 2 years.
+          B. Grocery product line: sell bagged coffee and cold brew in regional grocery chains.
+          C. Pay down debt: keep 12 cafés and use cash to retire the bank loan.
