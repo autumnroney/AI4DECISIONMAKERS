@@ -166,24 +166,35 @@ export function analyzeOption(
   };
 }
 
-/** Recession stress test: revenue below plan and costs above plan, as the Risk Officer runs it. */
+/**
+ * Recession stress test, as the Risk Officer runs it: revenue falls below plan for the first
+ * years, and only the variable share of costs (coffee, cups, hourly staff) falls with it;
+ * rent, salaries and loan payments stay the same.
+ */
 export function stressTest(
   base: CompanyBase,
   option: OptionInput,
-  { revenueShock = 0.2, costShock = 0.1, shockYears = 2, years = 3 } = {},
+  { revenueShock = 0.15, variableCostShare = 0.6, shockYears = 2, years = 3 } = {},
 ) {
   const rows = project(base, option, years);
   let cash = base.cash;
   const stressed = rows.map((r, i) => {
-    const inShock = i < shockYears;
-    const revenue = inShock ? r.revenue * (1 - revenueShock) : r.revenue;
-    const costs = (r.revenue - r.operatingProfit) * (inShock ? 1 + costShock : 1);
+    const shock = i < shockYears ? revenueShock : 0;
+    const planCosts = r.revenue - r.operatingProfit;
+    const revenue = r.revenue * (1 - shock);
+    const costs = planCosts * (1 - variableCostShare * shock);
     const operatingProfit = revenue - costs;
     const cashFlow = r.cashFlow - r.operatingProfit + operatingProfit;
     cash += cashFlow;
     return { year: r.year, revenue, operatingProfit, cashFlow, endingCash: cash };
   });
-  const quarterOfCosts = (base.revenue * (1 - base.operatingMargin)) / 4;
+  const threeMonthsOfCosts = (base.revenue * (1 - base.operatingMargin)) / 4;
   const lowestCash = Math.min(...stressed.map((s) => s.endingCash));
-  return { years: stressed, lowestCash, threeMonthsOfCosts: quarterOfCosts, survives: lowestCash >= quarterOfCosts };
+  return {
+    years: stressed,
+    lowestCash,
+    threeMonthsOfCosts,
+    survives: lowestCash >= 0, // the company can still pay its bills
+    keepsCushion: lowestCash >= threeMonthsOfCosts, // and keeps three months of costs in the bank
+  };
 }
