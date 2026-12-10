@@ -1,0 +1,9 @@
+# Netlify builds the Next.js site from the main branch.
+# Live analyses also need ANTHROPIC_API_KEY, CROSSROADS_CEO_AGENT_ID and CROSSROADS_WAR_ROOM_ENV_ID
+# set under Site configuration > Environment variables. Without them the site runs the free demo only.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"

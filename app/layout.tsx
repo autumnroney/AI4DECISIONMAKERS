@@ -12,14 +12,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className="min-h-screen flex flex-col">
         <header className="no-print border-b border-slate-200 bg-white">
-          <nav className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3 text-sm">
+          <nav className="mx-auto flex max-w-6xl items-center gap-4 whitespace-nowrap px-4 py-3 text-sm sm:gap-6">
             <Link href="/" className="flex items-center gap-2 font-semibold text-slate-900">
               <span aria-hidden className="grid h-7 w-7 place-items-center rounded-md bg-indigo-600 text-xs font-bold text-white">X</span>
               Crossroads
             </Link>
             <Link href="/session/demo" className="text-slate-600 hover:text-slate-900">Demo</Link>
-            <Link href="/analyze" className="text-slate-600 hover:text-slate-900">Analyze a company</Link>
-            <Link href="/#how" className="ml-auto text-slate-600 hover:text-slate-900">How it works</Link>
+            <Link href="/analyze" className="text-slate-600 hover:text-slate-900">Analyze<span className="hidden sm:inline"> a company</span></Link>
+            <Link href="/#how" className="ml-auto hidden text-slate-600 hover:text-slate-900 sm:inline">How it works</Link>
           </nav>
         </header>
         <main className="flex-1">{children}</main>
