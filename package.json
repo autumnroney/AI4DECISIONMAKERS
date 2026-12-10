@@ -5,14 +5,24 @@
   "scripts": {
     "war-room": "tsx scripts/run-team.ts war-room",
     "build-team": "tsx scripts/run-team.ts build",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test lib/*.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "latest",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "recharts": "^3.11.3",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "latest",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
     "tsx": "latest",
     "typescript": "latest"
   }
